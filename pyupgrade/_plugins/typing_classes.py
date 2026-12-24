@@ -20,6 +20,8 @@ from pyupgrade._token_helpers import KEYWORDS
 def _unparse(node: ast.expr) -> str:
     if isinstance(node, ast.Name):
         return node.id
+    elif isinstance(node, ast.Call):
+        return ast.unparse(node)
     elif isinstance(node, ast.Attribute):
         return ''.join((_unparse(node.value), '.', node.attr))
     elif isinstance(node, ast.Subscript):
